@@ -30,8 +30,12 @@ Eli 'name' voidaan purkaa atomisiksi attribuuteiksi 'first_name' ja 'last_name'
 
 [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/derived_attribute.png]]  
 
-**Avain** = yksilöivä attribuutti
+**Yliavain** (_superkey_): attribuuttijoukko, joka yksilöi relaation rivit  
+
+**Avain** (_key_) ⊆ yliavaimet: Yliavaimet, joissa pienin mahdollinen määrä attribuutteja  
+
+**Avainehdokas** (_candidate key_): Avainten joukko  
+
+**Pääavain** (_primary key_): Pääavaimeksi valittu avain
 
 > ER-malli sallii avaimettomuuden, mutta relaatiokaavio ei!
-
-* 
