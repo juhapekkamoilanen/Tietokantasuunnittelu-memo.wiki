@@ -1,5 +1,4 @@
 ## Käsitteitä
-### Suunnitteluprosessi
 1. Vaatimusanalyysi (_requirement analysis_)
  * tietovaatimukset (_data requirements_)
  * toimintovaatimukset (_functional requirements_)  
