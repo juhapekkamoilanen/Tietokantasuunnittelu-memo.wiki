@@ -29,13 +29,36 @@ Eli 'name' voidaan purkaa atomisiksi attribuuteiksi 'first_name' ja 'last_name'
 `age (derived from date-of-birth)`  
 
 [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/derived_attribute.png]]  
+ 
 
-**Yliavain** (_superkey_): attribuuttijoukko, joka yksilöi relaation rivit  
+**4. Avainattribuutti** (_key attribute_)
 
-**Avain** (_key_) ⊆ yliavaimet: Yliavaimet, joissa pienin mahdollinen määrä attribuutteja  
+[[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/key_attribute.png]]  
 
-**Avainehdokas** (_candidate key_): Avainten joukko  
+  **Yliavain** (_superkey_): attribuuttijoukko, joka yksilöi relaation rivit  
 
-**Pääavain** (_primary key_): Pääavaimeksi valittu avain
+  **Avain** (_key_) ⊆ yliavaimet: Yliavaimet, joissa pienin mahdollinen määrä attribuutteja  
 
-> ER-malli sallii avaimettomuuden, mutta relaatiokaavio ei!
+  **Avainehdokas** (_candidate key_): Avainten joukko  
+
+  **Pääavain** (_primary key_): Pääavaimeksi valittu avain
+
+  > ER-malli sallii avaimettomuuden, mutta relaatiokaavio ei!
+
+###Heikko yksilötyyppi  
+
+[[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/weak_entity.png]]  
+
+`course`  
+Omistaja = omistajayksilötyyppi = heikon yksilötyypin indentifioiva yksilötyyppi.  
+`section` (luentokerta)  
+Heikko yksilötyyppi. Olemassaoloriippuva (_existence dependent_) omistajastaan.  
+Täydellinen osallistuminen `1..1`.  
+_"Luento kuuluu aina täsmälleen yhteen kurssiin"_  
+`has-section`  
+Identifioiva yhteystyyppi.  
+
+Eriytin (_discriminator_) = osittaisavain (_partial key_) = heikko avain (_weak key_)  
+  * Muodostaa heikon yksilon avaimen yhdessä omistajan pääavaimen kanssa
+
+[[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/weak_key.png]]
