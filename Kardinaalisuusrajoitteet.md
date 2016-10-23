@@ -48,15 +48,15 @@ a car must have exactly 1 owner"_
   SQL-ratkaisu:  
   person(<u>p-id</u>, name)  
 car(<u>c-id</u>, model)  
-ownership(<u>p-id</u>, c-id)
+ownership(<u>p-id</u>, c-id)  
 constraint unique (c-id)
 
   _"A person can own 0-1 cars,  
   a car can have 0-1 owners"_
 
-4. `1..1` + `1..*`  
+4. `1..*` + `1..1`  
 
-  [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_111n.png]]
+  [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_1n11.png]]
   > Ei helppoa muunnosta?!  
 
   _"A person owns 1-n cars,  
@@ -82,7 +82,8 @@ a car must have 0-1 owners"_
 7. `0..*` + `0..1`  
 
   [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_0n01.png]]
-person(<u>p-id</u>, name)  
+  
+  person(<u>p-id</u>, name)  
 car(<u>c-id</u>, model)  
 ownership(p-id, <u>c-id</u>)
 
