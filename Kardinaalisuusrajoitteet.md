@@ -156,7 +156,7 @@ ownership(<u>personID</u>, <u>carID</u>)
 
 **Generalized rules of transformation**:
 
-  [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/generalized_ownership.png]]  
+  [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/generalized_relationship.png]]  
 
 1. `1..1`
 
