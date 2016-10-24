@@ -1,8 +1,8 @@
 ## Käsitteitä
 
 * **Yhteys** = 2-n yksilön välinen suhde
-* "Yksilöt **osallistuvat** yhteyteet
-* **Samantyyppiset** yhdeydet: samojen yksilöiden välillä
+* Yksilöt **osallistuvat** yhteyteen
+* **Samantyyppiset** yhteydet: samojen yksilöiden välillä
 * **Yhteystyyppi** = **yhteysjoukko**: joukko samantyyppisiä yhteyksiä
 * Yhteystyypin **ilmentymät** = yhteysjoukon alkiot
 * **Rooli**  
