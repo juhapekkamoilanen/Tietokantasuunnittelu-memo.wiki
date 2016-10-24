@@ -49,7 +49,7 @@ car(<u>carID</u>, model)
 ownership(<u>p.personID</u>, b.c.carID)  
 bought-car(<u>c.carID</u>) #i.e. cars with owners
 
-  Alternative solution with `constraint unique:  
+  Alternative solution with `constraint unique`:  
   person(<u>personID</u>, name)  
 car(<u>carID</u>, model)  
 ownership(<u>p.personID</u>, c.carID)  
