@@ -17,6 +17,17 @@ _Note! Combination with replacement_:
 
 (_in order of restrictiveness_)  
 
+`Syntax:`
+
+  person(<u>personID</u>, name)  
+car(<u>carID</u>, model)  
+ownership(<u>c.carID</u>, p.personID)  
+
+  <u>personID</u> = key-value attribute = identifying attribute  
+name = "normal attribute" = descriptive attribute  
+<u>carID</u> = foreign key referencing c = car. Also primary key for "ownership".  
+p.personID = foreign key referencing p = person.  
+
 1. `1..1` + `1..1`  
 
   [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_1111.png]]
@@ -61,10 +72,11 @@ constraint unique (c.carID)
 4. `1..*` + `1..1`  
 
   [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_1n11.png]]
-  > Again a _"foreign key circle"_! person -> ownership -> person
+  > Again a _"foreign key circle"_! person -> car -> ownership -> person
 
-  person(<u>personID</u>, name, c.p.personID)  
+  person(<u>personID</u>, name, o.c.p.personID)  
 car(<u>carID</u>, model, p.personID)  
+ownership(<u>c.carID</u>, <u>c.p.personID</u>)  
 
   _"A person owns 1-n cars,  
 a car has exactly 1 owner"_
@@ -84,10 +96,10 @@ a car must have exactly 1 owner"_
   [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_1n01.png]]
   > Again a _"foreign key circle"_! 
 
-  person(<u>personID</u>, name, o.p.personID)  
+  person(<u>personID</u>, name, b.o.p.personID)  
 car(<u>carID</u>, model)  
-ownership(<u>b.c.carID</u>, p.personID)  
-bought-cars(<u>c.carID</u>)
+ownership(<u>c.carID</u>, p.personID)  
+buyer(<u>o.p.personID</u>) _#i.e. car owners._ [buyer]=[person] _"every person is a buyer"_
 
   _"A person must own 1-n cars,  
 a car must have 0-1 owners"_
@@ -140,4 +152,42 @@ car(<u>carID</u>, model)
 ownership(<u>personID</u>, <u>carID</u>)  
 
   _"A person owns 0-n cars,  
-  a car has 0-n owners"_
+  a car has 0-n owners"_  
+
+**Generalized rules of transformation**:
+
+  [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/generalized_ownership.png]]  
+
+1. `1..1`
+
+  Introduce e2-key as foreign key in E1's schema  
+  E1(<u>e1-key</u>, e2.e2-key)  
+
+2. `0..1`
+
+  Make e1-key primary key (and foreign key) in R  
+  R(<u>e1-key</u>, ...)
+
+3. `1..*`
+
+  Force the total participation with a foreign key circle.  
+  E1 -> R -> E1.  
+
+  E1(<u>e1-key</u>, r.e1.e1-key)  
+  R(<u>e1.e1-key</u>, ...)  
+
+  OR  
+
+  E1 -> E2 -> E1.  
+
+  E1(<u>e1-key</u>, r.e1.e1-key)  
+  E2(<u>e1.e1-key</u>, ...)  
+
+4. `0..*`
+
+  Introduce e1-key as foreign key in R or (if no R schema) E2:
+
+  if(R.exists):  
+R((<u>e1.e1-key</u>, ...) OR R(..., e1.e1-key)  
+else:  
+E2(..., e1.e1-key)  
