@@ -1,24 +1,74 @@
-**Riippuvuusjoukon kanoninen peite**
+###Sulkeuma
+
+Attribuuttijoukon X ⊆ R sulkeuma X<sup>+</sup>  
+
+X<sup>+</sup> = {A ∈ R |  F |= X → A}.  
+
+_Ne R:n attribuuttit jotka X määrää (funktionaalisella riippuvuudella)_  
+
+###Avainten määrääminen
+
+Jaetaan R:n attribuutit kolmeen joukkoon:  
+X = Vain määräävänä toimivat attribuutit (F:n riippuvuuksien vasemmalla puolella)  
+Y = Sekä että  
+Z = Vain määräytyvänä (F:n riippuvuuksien oikealla puolella)  
+
+**Esimerkki:**  
+address(street, postcode, city)  
+F = {street city ->  postcode, postcode -> city}  
+
+**1. Vaihe:**  
+  Nyt:  
+  X = street  
+  Y = city postcode  
+  Z = 0  
+
+**2. Vaihe:**  
+  X<sup>+</sup> = R? Ts. onko X yksin avain? Nyt X = street. Ei ole avain.  
+
+**3. Vaihe**
+  Muodostetaan kaikki mahdolliset osajoukot W s.e. X ⊆ W ja W ⊆ XY.  
+  Ts. Lisätään X:n vuorotellen kaikki Y:n osajoukot  
+
+  W<sub>1</sub> = X+Y<sub>1</sub> = street city  
+  W<sub>2</sub> = X+Y<sub>2</sub> = street postcode  
+  W<sub>3</sub> = X+Y<sub>1</sub>+Y<sub>2</sub> = street city postcode  
+
+**4. Mitkä muodostetuista W:stä avaimia?**  
+  W<sub>1</sub>: street city -> postcode  
+  => yliavain + määräytyvät attribuutit = kaikki attribuutit => W<sub>1</sub> on avain!  
+
+  W<sub>2</sub>: (street) postcode -> city  
+  => yliavain + määräytyvät attribuutit = kaikki attribuutit => W<sub>2</sub> on avain!  
+
+  W<sub>2</sub>: Ei minimaalinen, koska löydetty jo pienempiä avaimia.  
+
+**5. Valmis!**  
+  Löydettiin siis kaavion address avaimet:  
+  {street, city} ja  
+  {street, postcode}
+
+###Riippuvuusjoukon kanoninen peite
 
 = minimipeite = pienin ekvivalentti riippuvuusjoukko
 
-Esimerkki:
+**Esimerkki:**
 
 F = {A → BC, B → C, A → B, AB → C}.
 
-1. Sama vasen puoli?
+**1. Sama vasen puoli?**
   A → BC ja A → B  
 => A → BCB => A → BC.  
   Nyt:
   F<sub>c</sub> = {A → BC, B → C, AB → C}.
 
-2. Turhia vasemman puolen attribuutteja?
+**2. Turhia vasemman puolen attribuutteja?**
   B → C ja AB → C  
   AB:ssä A turha
   Nyt:
   F<sub>c</sub> = {A → BC, B → C}.
 
-3. Vielä?  
+**3. Vielä?**  
 
   A → BC voidaan jakaa osiin A → B, A → C. (Armstromin aksiomista johtaen)  
   Nyt:  
@@ -29,7 +79,7 @@ F = {A → BC, B → C, A → B, AB → C}.
 
 > Huom: kanoninen peite ei ole välttämättä yksikäsitteinen!  
 
-**Häviötön osittaminen**
+###Häviötön osittaminen
 
 R ositetaan kaavioiksi R<sub>1</sub>,...,R<sub>n</sub>.  
 
@@ -58,7 +108,7 @@ On häviötön, sillä:
 R<sub>1</sub> ∩ R<sub>2</sub> = postcode  
 on R<sub>1</sub>.  
 
-**Boyce-Codd normaalimuoto** (ns. 3,5 NF)
+###Boyce-Codd normaalimuoto (ns. 3,5 NF)
 
 Kaikki (epätriviaalit) riippuvuudet avainriippuvuuksia.  
 
