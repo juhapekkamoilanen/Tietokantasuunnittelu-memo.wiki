@@ -34,7 +34,7 @@ Taulusta voidaan lukea ainakin riippuvuudet:
 {employee-id} -> {name, job},  
 {salary} -> {employee-id, name, job},  
 {name} -> {employee-id, job},
-{job} -> {employee-id, name},
+{job} -> {employee-id, name},  
 Mutta ei:  
 {employee-id, name, job} -> {salary}
 
@@ -44,7 +44,7 @@ X -> Y triviaali jos Y ⊆ X,
 epätriviaali muutoin.
 
 Esimerkki: (triviaalista)   
-  {employee-id, name} -> {name}
+  {employee-id, name} -> {name}  
 
 **Yliavain**
 
@@ -56,7 +56,7 @@ Esimerkki:
   Edelliset taulun yliavaimia:  
   {salary} ja kaikki muut attribuuttijoukot johon sisältyy {salary}, eli:  
   {salary, job},  
-  {salary, name},
+  {salary, name},  
   ...  
 
 **Avain**
@@ -75,10 +75,10 @@ Esimerkki:
 
 Nyt tiedämme millaisia monikkoja relaatioon saa tallentaa.  
 
-Esimerkki:
-  Enää esimerkkimme kaksi monikkoa eivät ole sallitut:
+Esimerkki:  
+  Enää esimerkkimme kaksi monikkoa eivät ole sallitut:  
   X = {123} -> {John Smith, researcher, 30000} ja toisaalta:  
-  X = {123} -> {John Smith, researcher, 40000}.
+  X = {123} -> {John Smith, researcher, 40000}.  
 
   Tämä on ristiriita yllämääritellyn funktionaalisen riippuvuuden mukaan. X:n eli employee-id:n tulisi määrittää työntekijän nimi, työ ja palkka yksiselitteisesti.  
 
