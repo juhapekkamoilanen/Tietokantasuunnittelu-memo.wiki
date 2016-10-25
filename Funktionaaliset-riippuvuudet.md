@@ -54,7 +54,7 @@ on yliavain jos:
 
 Esimerkki:  
   Edelliset taulun yliavaimia:  
-  {salary} ja kaikki muut attribuutti joukon johon sisältyy {salary}, eli:  
+  {salary} ja kaikki muut attribuuttijoukot johon sisältyy {salary}, eli:  
   {salary, job},  
   {salary, name},
   ...  
@@ -76,7 +76,7 @@ Esimerkki:
 Nyt tiedämme millaisia monikkoja relaatioon saa tallentaa.  
 
 Esimerkki:
-  Enää esimerkkimme kaksi monikko eivät ole sallitut:
+  Enää esimerkkimme kaksi monikkoa eivät ole sallitut:
   X = {123} -> {John Smith, researcher, 30000} ja toisaalta:  
   X = {123} -> {John Smith, researcher, 40000}.
 
