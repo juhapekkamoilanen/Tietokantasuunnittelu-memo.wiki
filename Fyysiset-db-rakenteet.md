@@ -68,3 +68,10 @@
     * ..kun sivujen täyttöaste korkea
     * ja poistot harventavat!
     * => järjesteltävä uudelleen "tiivistys"
+
+###Hakemistot
+
+* Hakemistoavain = attriuuttijono
+* Yksilövä hakemisto = attribuuttijono on yliavain
+* Harva hakemisto yksi tietue kokonaista r:n sivua kohti
+* Tiheä hakemisto = 
