@@ -222,9 +222,9 @@ employee(employee-id, name, job, salary, dept-nr, dept-name)
 {dept-nr → dept-name}.
 
 **Avaimet:**  
-X = employee-id
-Y = dept-nr
-Z = name, job, salary, dept-name
+X = employee-id  
+Y = dept-nr  
+Z = name, job, salary, dept-name  
 
 => Avain = employee-id
 
@@ -241,3 +241,8 @@ F<sub>1</sub>: Avainriippuvuus, koska R<sub>1</sub> avain = employee-id.
 F<sub>1</sub>: Avainriippuvuus, koska R<sub>2</sub> avain = dept-nr.  
 
 > Ositus häviötön, sillä se säilytti riippuvuudet
+
+###BCNF vai 3NF?
+
+1. BCNF ja joidenkin riippuvuuksien menetys  
+2. 3NF ja tiedon ylimäärä jossain tapauksissa
