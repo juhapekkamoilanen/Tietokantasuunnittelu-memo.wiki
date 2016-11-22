@@ -28,6 +28,8 @@ name = "normal attribute" = descriptive attribute
 <u>carID</u> = foreign key referencing c = car. Also primary key for "ownership".  
 p.personID = foreign key referencing p = person.  
 
+## One-to-one types
+
 1. `1..1` + `1..1`  
 
   [[https://github.com/juhapekkamoilanen/Tietokantasuunnittelu-memo/blob/master/Images/ownership_1111.png]]
@@ -38,6 +40,11 @@ car(<u>carID</u>, model, p.personID)
 
   "_A person must own exacly 1 car,  
 a car must have exacly 1 owner_"
+
+  **Alternative:**
+  Usually this sort of relationship can be presented in one table:
+
+  carOwner(<u>personID</u>, name, carID, model)
 
 2. `0..1` + `1..1`  
 
@@ -68,6 +75,8 @@ constraint unique (c.carID)
 
   _"A person can own 0-1 cars,  
   a car can have 0-1 owners"_
+
+## One-to-many types
 
 4. `1..*` + `1..1`  
 
@@ -114,6 +123,8 @@ ownership(personID, <u>carID</u>)
 
   _"A person can own 0-n cars,  
 a car can have 0-1 owners"_
+
+## Many-to-many
 
 8. `1..*` + `1..*`  
 
