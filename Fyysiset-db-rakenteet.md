@@ -1,4 +1,4 @@
-##Termistöä
+## Termistöä
 
 * Transaktiopalvelin = kyselypalvelin
   * Tietolevyt
@@ -58,7 +58,8 @@
   * Täydellinen tarkastuspiste = täysi sync
     * hidastaa db palvelua
   * Epäsuora tarkastuspiste = sumea tarkastuspiste: osa päivityistä sivuista levylle
-###Relaation/DB:n tietorakenne
+
+### Relaation/DB:n tietorakenne
 * Kasarakenne
   * Heap = kasa = järjestämätön tiedosto = tehoton hakea
   * vain pienille relaatioille!! => ei hakemistoja
@@ -69,7 +70,7 @@
     * ja poistot harventavat!
     * => järjesteltävä uudelleen "tiivistys"
 
-###Hakemistot
+### Hakemistot
 
 * Hakemistoavain = attriuuttijono
 * Yksilövä hakemisto = attribuuttijono on yliavain
