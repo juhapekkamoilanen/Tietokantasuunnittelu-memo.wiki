@@ -1,4 +1,4 @@
-##Kardinaalisuus ja osallistumisrajoitteet
+## Kardinaalisuus ja osallistumisrajoitteet
 
 ER-mallissa esitetään yhteystyyppeihin liittyvät osallistumisrajoitteet.
 
