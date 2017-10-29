@@ -1,4 +1,4 @@
-##Funktionaalisiin riippuvuuksiin liittyviä merkintöjä
+## Funktionaalisiin riippuvuuksiin liittyviä merkintöjä
 
 **R: X -> Y**, missä X ⊆ R ja Y ⊆ R ja X, Y attribuuttijoukkoja.
 
